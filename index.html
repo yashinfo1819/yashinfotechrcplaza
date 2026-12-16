@@ -56,7 +56,7 @@ const rs=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 let L="en";try{L=localStorage.l||"en"}catch{}
-const H={"Attendance & Staff":"हाज़िरी और स्टाफ","Login":"लॉगिन","Logout":"लॉगआउट","Username":"यूज़रनेम","Password":"पासवर्ड","Your name":"आपका नाम","Create host account":"होस्ट अकाउंट बनाओ","New host account":"नया होस्ट अकाउंट","Have an account? Login":"अकाउंट है? लॉगिन","Host":"होस्ट","Servant":"नौकर","Today":"आज","In":"अंदर","Out":"बाहर","Check in":"चेक-इन","Check out":"चेक-आउट","This period":"इस महीने","Present days":"हाज़िर दिन","Absent days":"गैरहाज़िर दिन","Absent":"गैरहाज़िर","Present":"मौजूद","Overtime":"ओवरटाइम","Minus time":"माइनस टाइम","Salary so far":"अब तक की सैलरी","Full month salary":"पूरे महीने की सैलरी","Present today":"आज मौजूद","Add servant":"नौकर जोड़ो","Name":"नाम","Monthly salary (₹)":"मासिक सैलरी (₹)","Overtime rate / hour (₹)":"ओवरटाइम रेट / घंटा (₹)","Shift hours":"शिफ्ट घंटे","Weekly off":"साप्ताहिक छुट्टी","Salary month starts on day":"सैलरी महीना शुरू होने का दिन","None":"कोई नहीं","Add":"जोड़ो","Edit":"बदलो","Time":"समय","Excel":"एक्सेल","All Excel":"सबका एक्सेल","Save":"सेव करो","Close":"बंद करो","Check in now":"अभी चेक-इन","Check out now":"अभी चेक-आउट","Date":"तारीख","New username":"नया यूज़रनेम","New password":"नया पासवर्ड","Current password":"अभी का पासवर्ड","No photo":"फोटो नहीं है","No servant yet. Add one below.":"अभी कोई नौकर नहीं है। नीचे से जोड़ो।","Wrong username or password.":"यूज़रनेम या पासवर्ड गलत है।","This username is taken.":"ये यूज़रनेम पहले से है।","Password needs 6+ characters.":"पासवर्ड कम से कम 6 अक्षर का रखो।","Permission denied. Check Firestore rules.":"अनुमति नहीं मिली। Firestore rules जाँचो।","Servant added.":"नौकर जुड़ गया।","Advance":"एडवांस","Amount (₹)":"रकम (₹)","Agree":"मंज़ूर है","Waiting":"इंतज़ार","Leave":"छुट्टी","Leave requests":"छुट्टी की अर्ज़ी","Reason":"वजह","Send":"भेजो","Live":"लाइव","Admin":"एडमिन","Remove":"हटाओ","Remove servant?":"नौकर हटाना है?","This will remove them permanently. This cannot be undone.":"ये हमेशा के लिए हटा देगा। ये वापस नहीं हो सकता।","Yes, remove":"हाँ, हटाओ","Removed.":"हटा दिया गया।"};
+const H={"Attendance & Staff":"हाज़िरी और स्टाफ","Login":"लॉगिन","Logout":"लॉगआउट","Username":"यूज़रनेम","Password":"पासवर्ड","Your name":"आपका नाम","Create host account":"होस्ट अकाउंट बनाओ","New host account":"नया होस्ट अकाउंट","Have an account? Login":"अकाउंट है? लॉगिन","Host":"होस्ट","Servant":"नौकर","Today":"आज","In":"अंदर","Out":"बाहर","Check in":"चेक-इन","Check out":"चेक-आउट","This period":"इस महीने","Present days":"हाज़िर दिन","Absent days":"गैरहाज़िर दिन","Absent":"गैरहाज़िर","Present":"मौजूद","Overtime":"ओवरटाइम","Minus time":"माइनस टाइम","Salary so far":"अब तक की सैलरी","Full month salary":"पूरे महीने की सैलरी","Present today":"आज मौजूद","Add servant":"नौकर जोड़ो","Name":"नाम","Monthly salary (₹)":"मासिक सैलरी (₹)","Overtime rate / hour (₹)":"ओवरटाइम रेट / घंटा (₹)","Shift hours":"शिफ्ट घंटे","Weekly off":"साप्ताहिक छुट्टी","Salary month starts on day":"सैलरी महीना शुरू होने का दिन","None":"कोई नहीं","Add":"जोड़ो","Edit":"बदलो","Time":"समय","Excel":"एक्सेल","All Excel":"सबका एक्सेल","Save":"सेव करो","Close":"बंद करो","Check in now":"अभी चेक-इन","Check out now":"अभी चेक-आउट","Date":"तारीख","New username":"नया यूज़रनेम","New password":"नया पासवर्ड","Current password":"अभी का पासवर्ड","No photo":"फोटो नहीं है","No servant yet. Add one below.":"अभी कोई नौकर नहीं है। नीचे से जोड़ो।","Wrong username or password.":"यूज़रनेम या पासवर्ड गलत है।","This username is taken.":"ये यूज़रनेम पहले से है।","Password needs 6+ characters.":"पासवर्ड कम से कम 6 अक्षर का रखो।","Permission denied. Check Firestore rules.":"अनुमति नहीं मिली। Firestore rules जाँचो।","Servant added.":"नौकर जुड़ गया।","Advance":"एडवांस","Amount (₹)":"रकम (₹)","Agree":"मंज़ूर है","Waiting":"इंतज़ार","Leave":"छुट्टी","Leave requests":"छुट्टी की अर्ज़ी","Reason":"वजह","Send":"भेजो","Live":"लाइव","Admin":"एडमिन","Remove":"हटाओ","Remove servant?":"नौकर हटाना है?","This will remove them permanently. This cannot be undone.":"ये हमेशा के लिए हटा देगा। ये वापस नहीं हो सकता।","Yes, remove":"हाँ, हटाओ","Removed.":"हटा दिया गया।","Salary":"सैलरी","Salary paid":"सैलरी दी गई","Paid":"दिया गया","Received":"मिल गई","Holiday":"हॉलीडे","Clear mark":"निशान हटाओ","Period":"अवधि"};
 const t=k=>L==="hi"&&H[k]||k;
 const tg=f=>{L=L==="hi"?"en":"hi";try{localStorage.l=L}catch{}f()};
 const MSG={"auth/invalid-credential":"Wrong username or password.","auth/email-already-in-use":"This username is taken.","auth/weak-password":"Password needs 6+ characters.","auth/operation-not-allowed":"Enable Email/Password in Firebase console (or Firebase blocked this change).","permission-denied":"Permission denied. Check Firestore rules."};
@@ -77,18 +77,24 @@ function stats(u,recs){
   const p=per(u),A=ds(p.a),B=ds(p.b),sh=u.shift||8,sal=u.sal||0;
   const mine=recs.filter(r=>r.uid===u.id&&r.date>=A&&r.date<=B),tr=mine.find(r=>r.date===today);
   let ot=0,mn=0;
-  mine.forEach(r=>{if(r.in&&r.out){const d=(r.out-r.in)/36e5-sh;d>0?ot+=d:mn-=d}});
-  const e=Math.min(p.days,Math.round((new Date(Y,M,D)-p.a)/864e5)+(tr?1:0));
-  let off=0;for(let i=0;i<e;i++)if(new Date(p.a.getFullYear(),p.a.getMonth(),p.a.getDate()+i).getDay()===+u.off)off++;
-  const pr=mine.length,ab=Math.max(0,e-off-pr),pd=sal/p.days,adj=ot*(u.rate||0)-mn*pd/sh;
-  return{tr,pr,ab,ot,mn,mine,p,so:pd*(e-ab)+adj,full:sal-ab*pd+adj};
+  mine.forEach(r=>{if(r.in&&r.out&&(!r.mk||r.mk==="p")){const d=(r.out-r.in)/36e5-sh;d>0?ot+=d:mn-=d}});
+  const map={};mine.forEach(r=>map[r.date]=r);
+  let e=0,pr=0,ab=0,hd=0;
+  for(let i=0;i<p.days;i++){
+    const d=new Date(p.a.getFullYear(),p.a.getMonth(),p.a.getDate()+i),k=ds(d),r=map[k],s=r?r.mk||(r.in?"p":""):"";
+    if(s==="p")pr++;else if(s==="h")hd++;
+    if(k<today||(k===today&&s)){e++;if(s==="a"||(!s&&d.getDay()!==+u.off))ab++}
+  }
+  const pd=sal/p.days,adj=ot*(u.rate||0)-mn*pd/sh;
+  return{tr,pr,ab,hd,ot,mn,mine,map,p,so:pd*(e-ab)+adj,full:sal-ab*pd+adj};
 }
-const badge=r=>!r?.in?`<span class="st a">${t("Absent")}</span>`:r.out?`<span class="st o">${t("Out")} ${tm(r.out)}</span>`:`<span class="st p">${t("Present")}</span>`;
+const badge=r=>r?.mk==="h"?`<span class="st o">${t("Holiday")}</span>`:r?.mk==="p"&&!r.in?`<span class="st p">${t("Present")}</span>`:!r?.in||r.mk==="a"?`<span class="st a">${t("Absent")}</span>`:r.out?`<span class="st o">${t("Out")} ${tm(r.out)}</span>`:`<span class="st p">${t("Present")}</span>`;
 const grid=s=>`<div class="s"><div>${t("Present days")}<b>${s.pr}</b></div><div>${t("Absent days")}<b>${s.ab}</b></div><div>${t("Overtime")}<b>${s.ot.toFixed(1)} h</b></div><div>${t("Minus time")}<b>${s.mn.toFixed(1)} h</b></div><div>${t("Salary so far")}<b>${rs(s.so)}</b></div><div>${t("Full month salary")}<b>${rs(s.full)}</b></div></div>`;
 const fd=x=>new Date(x).toLocaleString([],{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
 const ago=x=>{const m=Math.round((Date.now()-x)/6e4);return m<1?"now":m<60?m+" min":Math.round(m/60)+" h"};
-const cal=(u,st)=>{const{a,days}=st.p,P=new Set(st.mine.filter(r=>r.in).map(r=>r.date));let h=`<div class="cal">${[..."SMTWTFS"].map(c=>`<i>${c}</i>`).join("")}${"<span></span>".repeat(a.getDay())}`;for(let i=0;i<days;i++){const d=new Date(a.getFullYear(),a.getMonth(),a.getDate()+i),k=ds(d);h+=`<b class="${P.has(k)?"cp":k>=today?"":d.getDay()===+u.off?"co":"ca"}">${d.getDate()}</b>`}return h+"</div>"};
+const cal=(u,st,ed)=>{const{a,days}=st.p;let h=`<div class="cal">${[..."SMTWTFS"].map(c=>`<i>${c}</i>`).join("")}${"<span></span>".repeat(a.getDay())}`;for(let i=0;i<days;i++){const d=new Date(a.getFullYear(),a.getMonth(),a.getDate()+i),k=ds(d),r=st.map[k],s=r?r.mk||(r.in?"p":""):"";h+=`<b class="${s==="p"?"cp":s==="a"?"ca":s==="h"?"cl":k>=today?"":d.getDay()===+u.off?"co":"ca"}"${ed?` data-a="dy" data-id="${u.id}" data-d="${k}"`:""}>${d.getDate()}</b>`}return h+"</div>"};
 const advL=(l,sv)=>{const tot=l.filter(a=>a.ok).reduce((s,a)=>s+a.amt,0);return`<div class="m" style="margin-top:12px"><b>${t("Advance")}: ${rs(tot)}</b></div>`+l.sort((a,b)=>b.t-a.t).map(a=>`<div class="rw" style="grid-template-columns:1fr 1fr auto"><span>${fd(a.t)}</span><b>${rs(a.amt)}</b><span class="m">${a.ok?"✔":sv?`<button class="l" data-ag="${a.id}">${t("Agree")}</button>`:t("Waiting")}${!sv?`<button class="l" data-a="rma" data-adv="${a.id}">🗑</button>`:""}</span></div>`).join("")};
+const salL=(l,sv)=>{const tot=l.filter(a=>a.ok).reduce((s,a)=>s+a.amt,0);return`<div class="m" style="margin-top:12px"><b>${t("Salary")}: ${rs(tot)}</b></div>`+[...l].sort((a,b)=>b.t-a.t).map(a=>`<div class="rw" style="grid-template-columns:1fr 1fr auto"><span>${fd(a.t)}</span><b>${rs(a.amt)}</b><span class="m">${a.ok?"✔ "+t("Paid"):sv?`<button class="l" data-sg="${a.id}">${t("Received")}</button>`:t("Waiting")}</span></div>`).join("")};
 const bar=u=>`<div class="top"><div><h1>${esc(u.name)}</h1><div class="m">${t(u.role==="host"?"Host":u.role==="admin"?"Admin":"Servant")}</div></div><div><button class="l" id="lg">${L==="hi"?"EN":"हिंदी"}</button><button class="l" id="out">${t("Logout")}</button></div></div>`;
 const bindOut=()=>{q("out").onclick=()=>signOut(auth);q("lg").onclick=()=>tg(()=>route(auth.currentUser))};
 
@@ -105,9 +111,9 @@ async function punch(u,k){
 async function xl(list,recs,name){
   if(!window.XLSX)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=ok;s.onerror=()=>no({message:"Excel library load nahi hui / could not load"});document.head.append(s)});
   const wb=XLSX.utils.book_new(),fm=x=>x?new Date(x).toLocaleString():"",mp=l=>l?`https://maps.google.com/?q=${l}`:"";
-  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(list.map(u=>{const s=stats(u,recs);return{Name:u.name,Username:u.un,Present:s.pr,Absent:s.ab,"Overtime h":+s.ot.toFixed(2),"Minus h":+s.mn.toFixed(2),"Salary so far":Math.round(s.so),"Full month":Math.round(s.full)}})),"Summary");
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(list.map(u=>{const s=stats(u,recs);return{Name:u.name,Username:u.un,Present:s.pr,Absent:s.ab,Holiday:s.hd,"Overtime h":+s.ot.toFixed(2),"Minus h":+s.mn.toFixed(2),"Salary so far":Math.round(s.so),"Full month":Math.round(s.full)}})),"Summary");
   list.forEach((u,i)=>{
-    const rows=recs.filter(r=>r.uid===u.id).sort((a,b)=>a.date<b.date?-1:1).map(r=>{const h=r.in&&r.out?(r.out-r.in)/36e5:0,d=h-(u.shift||8);return{Date:r.date,In:fm(r.in),Out:fm(r.out),Hours:+h.toFixed(2),Overtime:r.out&&d>0?+d.toFixed(2):0,Minus:r.out&&d<0?+(-d).toFixed(2):0,"In location":mp(r.lin),"Out location":mp(r.lout)}});
+    const rows=recs.filter(r=>r.uid===u.id).sort((a,b)=>a.date<b.date?-1:1).map(r=>{const h=r.in&&r.out?(r.out-r.in)/36e5:0,d=h-(u.shift||8);return{Date:r.date,Mark:r.mk==="p"?"Present":r.mk==="a"?"Absent":r.mk==="h"?"Holiday":"",In:fm(r.in),Out:fm(r.out),Hours:+h.toFixed(2),Overtime:r.out&&d>0?+d.toFixed(2):0,Minus:r.out&&d<0?+(-d).toFixed(2):0,"In location":mp(r.lin),"Out location":mp(r.lout)}});
     XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows.length?rows:[{Date:""}]),`${i+1}-${u.name}`.replace(/[\\\/?*\[\]:]/g,"").slice(0,31));
   });
   XLSX.writeFile(wb,name+".xlsx");
@@ -148,6 +154,7 @@ function servant(u){
   <div class="row"><button class="g" id="ci">${t("Check in")}</button><button class="r" id="co">${t("Check out")}</button></div><div class="m" style="margin-top:8px">📷 + 📍</div><div id="err" class="er"></div></div>
   <div class="card"><div class="hd"><h2>${t("This period")}</h2><button class="l" id="x">${t("Excel")}</button></div><div id="g"></div><div id="cl"></div></div>
   <div class="card"><h2>${t("Advance")}</h2><div id="ad" class="m">--</div></div>
+  <div class="card"><h2>${t("Salary")}</h2><div id="sa" class="m">--</div></div>
   <div class="card"><h2>${t("Leave")}</h2><label style="margin-top:10px">${t("Date")}</label><input id="ld" type="date" value="${today}"><label>${t("Reason")}</label><input id="lr"><button id="ls" style="width:100%">${t("Send")}</button><div id="le" class="er"></div><div id="lh"></div></div>`;
   bindOut();
   unsubs.push(onSnapshot(query(collection(db,"attendance"),where("uid","==",u.id)),sn=>{
@@ -165,6 +172,14 @@ function servant(u){
     if(p&&ap!==p.id){ap=p.id;show(`<h2>${t("Advance")}: ${rs(p.amt)}</h2><p class="m">${fd(p.t)}</p><button id="ag" class="g" style="width:100%">${t("Agree")}</button>`);q("ag").onclick=()=>agree(p.id)}
   },say));
   q("ad").onclick=e=>{const i=e.target.dataset.ag;if(i)agree(i)};
+  const sagree=id=>setDoc(doc(db,"salaries",id),{ok:true,at:Date.now()},{merge:true}).then(()=>dg.close()).catch(say);
+  let sp=null;
+  unsubs.push(onSnapshot(query(collection(db,"salaries"),where("uid","==",u.id)),sn=>{
+    const l=sn.docs.map(d=>({id:d.id,...d.data()}));q("sa").innerHTML=l.length?salL(l,1):"--";
+    const p=l.find(a=>!a.ok);
+    if(p&&sp!==p.id){sp=p.id;show(`<h2>${t("Salary")}: ${rs(p.amt)}</h2><p class="m">${fd(p.t)}</p><button id="sg" class="g" style="width:100%">${t("Received")}</button>`);q("sg").onclick=()=>sagree(p.id)}
+  },say));
+  q("sa").onclick=e=>{const i=e.target.dataset.sg;if(i)sagree(i)};
   unsubs.push(onSnapshot(query(collection(db,"leaves"),where("uid","==",u.id)),sn=>{
     q("lh").innerHTML=sn.docs.map(d=>d.data()).sort((a,b)=>b.t-a.t).map(l=>`<div class="rw" style="grid-template-columns:60px 1fr"><b>${l.date.slice(5)}</b><span>${esc(l.reason)}</span></div>`).join("");
   },say));
@@ -177,7 +192,7 @@ function servant(u){
 }
 
 function host(u){
-  clear();let staff=[],recs=[],adv=[],lvs=[],live={},open=null,tmr;
+  clear();let staff=[],recs=[],adv=[],sal=[],lvs=[],live={},open=null,tmr;
   $.innerHTML=`${bar(u)}<div id="list"></div>
   <div class="card"><details><summary>${t("Add servant")}</summary><div style="margin-top:12px">
   <label>${t("Name")}</label><input id="sn"><label>${t("Username")}</label><input id="su" autocapitalize="none"><label>${t("Password")} (6+)</label><input id="sp" type="password">
@@ -190,11 +205,11 @@ function host(u){
   const hset=(s,p)=>setDoc(doc(db,"attendance",`${s.id}_${today}`),{uid:s.id,hostId:u.id,month:mon,date:today,...p},{merge:true}).catch(say);
   const pt=(r,k)=>r[k]?`${tm(r[k])}<button class="l" data-a="p" data-x="${r.uid}_${r.date}_${k}">📷</button>${r["l"+k]?`<a href="https://maps.google.com/?q=${r["l"+k]}" target="_blank" rel="noopener">📍</a>`:""}`:"--";
   const draw=()=>{
-    const pn=staff.filter(s=>recs.some(r=>r.uid===s.id&&r.date===today&&r.in));
+    const pn=staff.filter(s=>recs.some(r=>r.uid===s.id&&r.date===today&&(r.mk?r.mk==="p":r.in)));
     q("list").innerHTML=`<div class="card"><div class="hd"><h2>${t("Present today")}: ${pn.length}/${staff.length}</h2><button class="l" data-a="xa">${t("All Excel")}</button></div><div class="m">${pn.map(s=>esc(s.name)).join(", ")||"--"}</div></div>`+(lvs.length?`<div class="card"><h2>${t("Leave requests")}</h2>${[...lvs].sort((a,b)=>b.t-a.t).slice(0,8).map(l=>`<div class="rw" style="grid-template-columns:60px 1fr auto"><b>${l.date.slice(5)}</b><span><b>${esc(l.name)}</b>: ${esc(l.reason)}</span><button class="l" data-a="rml" data-lv="${l.id}">🗑</button></div>`).join("")}</div>`:"")+
-    (staff.length?staff.map(s=>{const st=stats(s,recs),o=open===s.id;
-      return`<div class="card"><div class="hd" data-a="o" data-id="${s.id}" style="cursor:pointer"><div><h2>${esc(s.name)}</h2><div class="m">${t("In")} ${tm(st.tr?.in)}, ${t("Out")} ${tm(st.tr?.out)}${live[s.id]?` · <a href="https://maps.google.com/?q=${live[s.id].lat},${live[s.id].lng}" target="_blank" rel="noopener">📍 ${t("Live")} ${ago(live[s.id].t)}</a>`:""}</div></div>${badge(st.tr)}</div>`+
-      (o?`${grid(st)}${cal(s,st)}<div class="bt"><button class="g" data-a="ci" data-id="${s.id}">${t("Check in now")}</button><button class="r" data-a="co" data-id="${s.id}">${t("Check out now")}</button><button class="k" data-a="tt" data-id="${s.id}">${t("Time")}</button><button class="k" data-a="e" data-id="${s.id}">${t("Edit")}</button><button class="k" data-a="x" data-id="${s.id}">${t("Excel")}</button><button class="k" data-a="ad" data-id="${s.id}">${t("Advance")}</button><button class="r" data-a="rm" data-id="${s.id}">${t("Remove")}</button></div>${adv.some(a=>a.uid===s.id)?advL(adv.filter(a=>a.uid===s.id)):""}
+    (staff.length?staff.map(s=>{const st=stats(s,recs),o=open===s.id,sp=sal.filter(x=>x.uid===s.id),pp=sp.filter(x=>x.per===ds(st.p.a)),pa=pp.filter(x=>x.ok).reduce((z,x)=>z+x.amt,0),sb=pa?` <span class="st p">💰 ${t("Salary paid")} ${rs(pa)}</span>`:pp.length?` <span class="st o">${t("Salary")}: ${t("Waiting")}</span>`:"";
+      return`<div class="card"><div class="hd" data-a="o" data-id="${s.id}" style="cursor:pointer"><div><h2>${esc(s.name)}${sb}</h2><div class="m">${t("In")} ${tm(st.tr?.in)}, ${t("Out")} ${tm(st.tr?.out)}${live[s.id]?` · <a href="https://maps.google.com/?q=${live[s.id].lat},${live[s.id].lng}" target="_blank" rel="noopener">📍 ${t("Live")} ${ago(live[s.id].t)}</a>`:""}</div></div>${badge(st.tr)}</div>`+
+      (o?`${grid(st)}${cal(s,st,1)}<div class="bt"><button class="g" data-a="ci" data-id="${s.id}">${t("Check in now")}</button><button class="r" data-a="co" data-id="${s.id}">${t("Check out now")}</button><button class="k" data-a="tt" data-id="${s.id}">${t("Time")}</button><button class="k" data-a="e" data-id="${s.id}">${t("Edit")}</button><button class="k" data-a="x" data-id="${s.id}">${t("Excel")}</button><button class="k" data-a="ad" data-id="${s.id}">${t("Advance")}</button><button class="k" data-a="sl" data-id="${s.id}">${t("Salary")}</button><button class="r" data-a="rm" data-id="${s.id}">${t("Remove")}</button></div>${adv.some(a=>a.uid===s.id)?advL(adv.filter(a=>a.uid===s.id)):""}${sp.length?salL(sp):""}
       <div style="margin-top:10px">${[...st.mine].sort((a,b)=>a.date<b.date?1:-1).map(r=>`<div class="rw"><b>${r.date.slice(5)}</b><span>${pt(r,"in")}</span><span>${pt(r,"out")}</span></div>`).join("")}</div>`:"")+`</div>`}).join(""):`<div class="card m">${t("No servant yet. Add one below.")}</div>`);
   };
   q("list").onclick=async e=>{
@@ -203,9 +218,9 @@ function host(u){
     if(a==="o"){open=open===id?null:id;draw()}
     else if(a==="xa")xl(staff,recs,"all-staff").catch(say);
     else if(a==="x")xl([s],recs,s.un).catch(say);
-    else if(a==="ci")hset(s,{in:Date.now(),out:null});
+    else if(a==="ci")hset(s,{in:Date.now(),out:null,mk:null});
     else if(a==="co")hset(s,{out:Date.now()});
-    else if(a==="e")edit(s);else if(a==="tt")timed(s);else if(a==="ad")advd(s);else if(a==="rm")remove(s);
+    else if(a==="e")edit(s);else if(a==="tt")timed(s);else if(a==="ad")advd(s);else if(a==="sl")sald(s);else if(a==="dy")dayd(s,b.dataset.d);else if(a==="rm")remove(s);
     else if(a==="rma")deleteDoc(doc(db,"advances",b.dataset.adv)).catch(say);
     else if(a==="rml")deleteDoc(doc(db,"leaves",b.dataset.lv)).catch(say);
     else if(a==="p"){const d=await getDoc(doc(db,"photos",b.dataset.x)).catch(say);show(d?.exists()?`<img src="${d.data().d}" alt="" style="width:100%;border-radius:8px">`:`<p class="m">${t("No photo")}</p>`)}
@@ -238,6 +253,21 @@ function host(u){
       }catch(e){say(e,"de")}
     };
   };
+  const sald=s=>{
+    const st=stats(s,recs),f=x=>x.toLocaleDateString([],{day:"2-digit",month:"short"});
+    show(`<h2>${t("Salary")}: ${esc(s.name)}</h2><p class="m">${t("Period")}: ${f(st.p.a)} – ${f(st.p.b)}</p><label>${t("Amount (₹)")}</label><input id="aa" type="number" inputmode="numeric" value="${Math.max(0,Math.round(st.full))}"><button id="sv" style="width:100%">${t("Send")}</button><div id="de" class="er"></div>`);
+    q("sv").onclick=async()=>{
+      const n=+v("aa");if(!(n>0))return say({message:"Amount?"},"de");
+      q("sv").disabled=true;
+      try{await setDoc(doc(collection(db,"salaries")),{uid:s.id,hostId:u.id,amt:n,t:Date.now(),ok:false,per:ds(st.p.a)});dg.close()}catch(e){q("sv").disabled=false;say(e,"de")}
+    };
+  };
+  const dayd=(s,k)=>{
+    show(`<h2>${esc(s.name)}</h2><p class="m">${k}</p><div class="bt"><button class="g" data-m="p">${t("Present")}</button><button class="r" data-m="a">${t("Absent")}</button><button data-m="h" style="background:#2563eb;color:#fff">${t("Holiday")}</button><button class="k" data-m="">${t("Clear mark")}</button></div><div id="de" class="er"></div>`);
+    dg.querySelectorAll("[data-m]").forEach(b=>b.onclick=async()=>{
+      try{await setDoc(doc(db,"attendance",`${s.id}_${k}`),{uid:s.id,hostId:u.id,month:k.slice(0,7),date:k,mk:b.dataset.m||null},{merge:true});dg.close()}catch(e){say(e,"de")}
+    });
+  };
   const advd=s=>{
     show(`<h2>${t("Advance")}: ${esc(s.name)}</h2><label>${t("Amount (₹)")}</label><input id="aa" type="number" inputmode="numeric"><button id="sv" style="width:100%">${t("Save")}</button><div id="de" class="er"></div>`);
     q("sv").onclick=async()=>{const n=+v("aa");if(!(n>0))return say({message:"Amount?"},"de");try{await setDoc(doc(collection(db,"advances")),{uid:s.id,hostId:u.id,amt:n,t:Date.now(),ok:false});dg.close()}catch(e){say(e,"de")}};
@@ -255,6 +285,7 @@ function host(u){
   unsubs.push(onSnapshot(query(collection(db,"users"),where("hostId","==",u.id)),sn=>{staff=sn.docs.filter(d=>d.data().role==="servant").map(d=>({id:d.id,...d.data()}));draw()},say));
   unsubs.push(onSnapshot(query(collection(db,"attendance"),where("hostId","==",u.id)),sn=>{recs=sn.docs.map(d=>d.data());draw()},say));
   unsubs.push(onSnapshot(query(collection(db,"advances"),where("hostId","==",u.id)),sn=>{adv=sn.docs.map(d=>({id:d.id,...d.data()}));draw()},say));
+  unsubs.push(onSnapshot(query(collection(db,"salaries"),where("hostId","==",u.id)),sn=>{sal=sn.docs.map(d=>({id:d.id,...d.data()}));draw()},say));
   unsubs.push(onSnapshot(query(collection(db,"leaves"),where("hostId","==",u.id)),sn=>{lvs=sn.docs.map(d=>({id:d.id,...d.data()}));draw()},say));
   unsubs.push(onSnapshot(query(collection(db,"live"),where("hostId","==",u.id)),sn=>{live={};sn.docs.forEach(d=>live[d.id]=d.data());draw()},say));
   q("add").onclick=async()=>{
