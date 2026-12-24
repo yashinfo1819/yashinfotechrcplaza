@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attendance & Staff</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f766e">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#eef2f4;--c:#fff;--t:#15232b;--m:#5d717c;--a:#0f766e;--g:#15803d;--r:#b91c1c;--b:#d5dee3}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1519;--c:#122128;--t:#e6eef1;--m:#8fa6b0;--a:#2dd4bf;--b:#244048}button{color:#04211d}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t)}
+.w{max-width:560px;margin:0 auto;padding:16px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:0}
+input,select{width:100%;padding:11px;margin:0 0 10px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);font:inherit}
+label{display:block;font-size:13px;color:var(--m);margin-bottom:3px}
+button{padding:12px 16px;border:0;border-radius:8px;background:var(--a);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+button.g{background:var(--g);color:#fff}button.r{background:var(--r);color:#fff}
+button.l{background:none;color:var(--a);padding:6px 4px}
+button.k{background:none;border:1px solid var(--b);color:var(--t)}
+button:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.m{color:var(--m);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px}
+.s{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.s div{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--m)}
+.s b{display:block;font-size:18px;color:var(--t)}
+.big{font-size:30px;font-weight:700}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;border:1px solid currentColor}
+.p{color:var(--g)}.o{color:var(--m)}.a{color:var(--r)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+summary{cursor:pointer;font-weight:600;color:var(--a)}
+.er{color:var(--r);font-size:14px;min-height:20px;margin-top:8px}
+.rw{display:grid;grid-template-columns:46px 1fr 1fr;gap:6px;padding:7px 0;border-top:1px solid var(--b);font-size:14px;align-items:center}
+.rw button.l{padding:0 4px}.rw a{text-decoration:none;margin-left:2px}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.bt button{flex:1 1 30%;padding:9px 6px;font-size:14px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;text-align:center;font-size:13px}.cal i{font-style:normal;color:var(--m);font-size:11px}.cal b{padding:6px 0;border-radius:6px;font-weight:500;background:var(--bg)}.cal b[data-a]{cursor:pointer}.cal .cp{background:var(--g);color:#fff}.cal .ca{background:var(--r);color:#fff}.cal .co{opacity:.4}.cal .cl{background:#2563eb;color:#fff}
+dialog{width:min(92vw,520px);border:1px solid var(--b);border-radius:12px;background:var(--c);color:var(--t);padding:16px}
+dialog::backdrop{background:#0008}
+</style></head><body><div class="w" id="app"></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updatePassword,updateEmail}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc,deleteDoc,collection,query,where,onSnapshot}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const cfg={apiKey:"AIzaSyBg4KZF38iCp6KWu2SnLgpuPqDuJu6jRuA",authDomain:"edgeontop-5749a.firebaseapp.com",projectId:"edgeontop-5749a",storageBucket:"edgeontop-5749a.firebasestorage.app",messagingSenderId:"1077068836699",appId:"1:1077068836699:web:42eab31206fcda647ab47e"};
+const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app),auth2=getAuth(initializeApp(cfg,"second"));
+const q=i=>document.getElementById(i),v=i=>q(i).value,$=q("app");
+const pad=n=>String(n).padStart(2,"0"),ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const now=new Date(),Y=now.getFullYear(),M=now.getMonth(),D=now.getDate(),today=ds(now),mon=today.slice(0,7);
+const E=s=>s.trim().toLowerCase().replace(/\s+/g,"")+"@attendance.app";
+const tm=x=>x?new Date(x).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"--";
+const rs=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let L="en";try{L=localStorage.l||"en"}catch{}
+const H={"Attendance & Staff":"हाज़िरी और स्टाफ","Login":"लॉगिन","Logout":"लॉगआउट","Username":"यूज़रनेम","Password":"पासवर्ड","Your name":"आपका नाम","Create host account":"होस्ट अकाउंट बनाओ","New host account":"नया होस्ट अकाउंट","Have an account? Login":"अकाउंट है? लॉगिन","Host":"होस्ट","Servant":"नौकर","Today":"आज","In":"अंदर","Out":"बाहर","Check in":"चेक-इन","Check out":"चेक-आउट","This period":"इस महीने","Present days":"हाज़िर दिन","Absent days":"गैरहाज़िर दिन","Absent":"गैरहाज़िर","Present":"मौजूद","Overtime":"ओवरटाइम","Minus time":"माइनस टाइम","Salary so far":"अब तक की सैलरी","Full month salary":"पूरे महीने की सैलरी","Present today":"आज मौजूद","Add servant":"नौकर जोड़ो","Name":"नाम","Monthly salary (₹)":"मासिक सैलरी (₹)","Overtime rate / hour (₹)":"ओवरटाइम रेट / घंटा (₹)","Shift hours":"शिफ्ट घंटे","Weekly off":"साप्ताहिक छुट्टी","Salary month starts on day":"सैलरी महीना शुरू होने का दिन","None":"कोई नहीं","Add":"जोड़ो","Edit":"बदलो","Time":"समय","Excel":"एक्सेल","All Excel":"सबका एक्सेल","Save":"सेव करो","Close":"बंद करो","Check in now":"अभी चेक-इन","Check out now":"अभी चेक-आउट","Date":"तारीख","New username":"नया यूज़रनेम","New password":"नया पासवर्ड","Current password":"अभी का पासवर्ड","No photo":"फोटो नहीं है","No servant yet. Add one below.":"अभी कोई नौकर नहीं है। नीचे से जोड़ो।","Wrong username or password.":"यूज़रनेम या पासवर्ड गलत है।","This username is taken.":"ये यूज़रनेम पहले से है।","Password needs 6+ characters.":"पासवर्ड कम से कम 6 अक्षर का रखो।","Permission denied. Check Firestore rules.":"अनुमति नहीं मिली। Firestore rules जाँचो।","Servant added.":"नौकर जुड़ गया।","Advance":"एडवांस","Amount (₹)":"रकम (₹)","Agree":"मंज़ूर है","Waiting":"इंतज़ार","Leave":"छुट्टी","Leave requests":"छुट्टी की अर्ज़ी","Reason":"वजह","Send":"भेजो","Live":"लाइव","Admin":"एडमिन","Remove":"हटाओ","Remove servant?":"नौकर हटाना है?","This will remove them permanently. This cannot be undone.":"ये हमेशा के लिए हटा देगा। ये वापस नहीं हो सकता।","Yes, remove":"हाँ, हटाओ","Removed.":"हटा दिया गया।","Salary":"सैलरी","Salary paid":"सैलरी दी गई","Paid":"दिया गया","Received":"मिल गई","Holiday":"हॉलीडे","Clear mark":"निशान हटाओ","Period":"अवधि"};
+const t=k=>L==="hi"&&H[k]||k;
+const tg=f=>{L=L==="hi"?"en":"hi";try{localStorage.l=L}catch{}f()};
+const MSG={"auth/invalid-credential":"Wrong username or password.","auth/email-already-in-use":"This username is taken.","auth/weak-password":"Password needs 6+ characters.","auth/operation-not-allowed":"Enable Email/Password in Firebase console (or Firebase blocked this change).","permission-denied":"Permission denied. Check Firestore rules."};
+const say=(e,i="err")=>{const x=q(i);if(x)x.textContent=t(MSG[e.code]||e.message||String(e))};
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],DH=["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
+const offSel=s=>`<select id="so"><option value="-1">${t("None")}</option>${(L==="hi"?DH:DAYS).map((d,i)=>`<option value="${i}"${i==s?" selected":""}>${d}</option>`).join("")}</select>`;
+let unsubs=[],skip=false;
+const clear=()=>{unsubs.forEach(u=>u());unsubs=[]};
+
+const dg=document.createElement("dialog");document.body.append(dg);
+const show=h=>{dg.innerHTML=h+`<button class="l" onclick="this.closest('dialog').close()">${t("Close")}</button>`;dg.showModal()};
+
+function per(u){
+  const s=Math.min(Math.max(+u.ms||1,1),28),a=D>=s?new Date(Y,M,s):new Date(Y,M-1,s),b=new Date(a.getFullYear(),a.getMonth()+1,s-1);
+  return{a,b,days:Math.round((b-a)/864e5)+1};
+}
+function stats(u,recs){
+  const p=per(u),A=ds(p.a),B=ds(p.b),sh=u.shift||8,sal=u.sal||0;
+  const mine=recs.filter(r=>r.uid===u.id&&r.date>=A&&r.date<=B),tr=mine.find(r=>r.date===today);
+  let ot=0,mn=0;
+  mine.forEach(r=>{if(r.in&&r.out&&(!r.mk||r.mk==="p")){const d=(r.out-r.in)/36e5-sh;d>0?ot+=d:mn-=d}});
+  const map={};mine.forEach(r=>map[r.date]=r);
+  let e=0,pr=0,ab=0,hd=0,ex=0;
+  for(let i=0;i<p.days;i++){
+    const d=new Date(p.a.getFullYear(),p.a.getMonth(),p.a.getDate()+i),k=ds(d),r=map[k],s=r?r.mk||(r.in?"p":""):"";
+    const worked=s!=="a"&&!!(r?.in||r?.mk==="p"),off=s==="h"||d.getDay()===+u.off;
+    if(worked)pr++;
+    if(s==="h")hd++;
+    if(k<today||(k===today&&s)){
+      e++;
+      if(s==="a"||(!worked&&!off))ab++;
+      else if(worked&&off)ex++;
+    }
+  }
+  const pd=sal/30,adj=ot*(u.rate||0)-mn*pd/sh,max=Math.max(0,30-ab);
+  const base=e===p.days?max:Math.min(e-ab,max);
+  return{tr,pr,ab,hd,ot,mn,mine,map,p,so:pd*(base+ex)+adj,full:pd*(max+ex)+adj};
+}
+const badge=r=>r?.mk==="h"?`<span class="st o">${t("Holiday")}</span>`:r?.mk==="p"&&!r.in?`<span class="st p">${t("Present")}</span>`:!r?.in||r.mk==="a"?`<span class="st a">${t("Absent")}</span>`:r.out?`<span class="st o">${t("Out")} ${tm(r.out)}</span>`:`<span class="st p">${t("Present")}</span>`;
+const grid=s=>`<div class="s"><div>${t("Present days")}<b>${s.pr}</b></div><div>${t("Absent days")}<b>${s.ab}</b></div><div>${t("Overtime")}<b>${s.ot.toFixed(1)} h</b></div><div>${t("Minus time")}<b>${s.mn.toFixed(1)} h</b></div><div>${t("Salary so far")}<b>${rs(s.so)}</b></div><div>${t("Full month salary")}<b>${rs(s.full)}</b></div></div>`;
+const fd=x=>new Date(x).toLocaleString([],{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+const ago=x=>{const m=Math.round((Date.now()-x)/6e4);return m<1?"now":m<60?m+" min":Math.round(m/60)+" h"};
+const cal=(u,st,ed)=>{const{a,days}=st.p;let h=`<div class="cal">${[..."SMTWTFS"].map(c=>`<i>${c}</i>`).join("")}${"<span></span>".repeat(a.getDay())}`;for(let i=0;i<days;i++){const d=new Date(a.getFullYear(),a.getMonth(),a.getDate()+i),k=ds(d),r=st.map[k],s=r?r.mk||(r.in?"p":""):"";h+=`<b class="${s==="p"?"cp":s==="a"?"ca":s==="h"?"cl":k>=today?"":d.getDay()===+u.off?"co":"ca"}"${ed?` data-a="dy" data-id="${u.id}" data-d="${k}"`:""}>${d.getDate()}</b>`}return h+"</div>"};
+const advL=(l,sv)=>{const tot=l.filter(a=>a.ok).reduce((s,a)=>s+a.amt,0);return`<div class="m" style="margin-top:12px"><b>${t("Advance")}: ${rs(tot)}</b></div>`+l.sort((a,b)=>b.t-a.t).map(a=>`<div class="rw" style="grid-template-columns:1fr 1fr auto"><span>${fd(a.t)}</span><b>${rs(a.amt)}</b><span class="m">${a.ok?"✔":sv?`<button class="l" data-ag="${a.id}">${t("Agree")}</button>`:t("Waiting")}${!sv?`<button class="l" data-a="rma" data-adv="${a.id}">🗑</button>`:""}</span></div>`).join("")};
+const salL=(l,sv)=>{const tot=l.filter(a=>a.ok).reduce((s,a)=>s+a.amt,0);return`<div class="m" style="margin-top:12px"><b>${t("Salary")}: ${rs(tot)}</b></div>`+[...l].sort((a,b)=>b.t-a.t).map(a=>`<div class="rw" style="grid-template-columns:1fr 1fr auto"><span>${fd(a.t)}</span><b>${rs(a.amt)}</b><span class="m">${a.ok?"✔ "+t("Paid"):sv?`<button class="l" data-sg="${a.id}">${t("Received")}</button>`:t("Waiting")}</span></div>`).join("")};
+const bar=u=>`<div class="top"><div><h1>${esc(u.name)}${u.role==="servant"?` (${rs(u.sal||0)})`:""}</h1><div class="m">${t(u.role==="host"?"Host":u.role==="admin"?"Admin":"Servant")}</div></div><div><button class="l" id="lg">${L==="hi"?"EN":"हिंदी"}</button><button class="l" id="out">${t("Logout")}</button></div></div>`;
+const bindOut=()=>{q("out").onclick=()=>signOut(auth);q("lg").onclick=()=>tg(()=>route(auth.currentUser))};
+
+const shot=()=>new Promise(res=>{const i=document.createElement("input");i.type="file";i.accept="image/*";i.setAttribute("capture","user");
+  i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,360/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.5))};im.src=URL.createObjectURL(f)};i.click()});
+const loc=()=>new Promise(r=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>r([+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)]),()=>r(null),{timeout:8000,enableHighAccuracy:true}):r(null));
+async function punch(u,k){
+  const ph=await shot();if(!ph)return;
+  const l=await loc(),id=`${u.id}_${today}`;
+  await setDoc(doc(db,"attendance",id),{uid:u.id,hostId:u.hostId,month:mon,date:today,[k]:Date.now(),["l"+k]:l},{merge:true});
+  await setDoc(doc(db,"photos",`${id}_${k}`),{uid:u.id,hostId:u.hostId,d:ph});
+}
+
+async function xl(list,recs,name){
+  if(!window.XLSX)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=ok;s.onerror=()=>no({message:"Excel library load nahi hui / could not load"});document.head.append(s)});
+  const wb=XLSX.utils.book_new(),fm=x=>x?new Date(x).toLocaleString():"",mp=l=>l?`https://maps.google.com/?q=${l}`:"";
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(list.map(u=>{const s=stats(u,recs);return{Name:u.name,Username:u.un,Present:s.pr,Absent:s.ab,Holiday:s.hd,"Overtime h":+s.ot.toFixed(2),"Minus h":+s.mn.toFixed(2),"Salary so far":Math.round(s.so),"Full month":Math.round(s.full)}})),"Summary");
+  list.forEach((u,i)=>{
+    const rows=recs.filter(r=>r.uid===u.id).sort((a,b)=>a.date<b.date?-1:1).map(r=>{const h=r.in&&r.out?(r.out-r.in)/36e5:0,d=h-(u.shift||8);return{Date:r.date,Mark:r.mk==="p"?"Present":r.mk==="a"?"Absent":r.mk==="h"?"Holiday":"",In:fm(r.in),Out:fm(r.out),Hours:+h.toFixed(2),Overtime:r.out&&d>0?+d.toFixed(2):0,Minus:r.out&&d<0?+(-d).toFixed(2):0,"In location":mp(r.lin),"Out location":mp(r.lout)}});
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows.length?rows:[{Date:""}]),`${i+1}-${u.name}`.replace(/[\\\/?*\[\]:]/g,"").slice(0,31));
+  });
+  XLSX.writeFile(wb,name+".xlsx");
+}
+
+function login(){
+  clear();let reg=false;
+  const draw=()=>{$.innerHTML=`<div class="card"><div class="hd"><h1>${t("Attendance & Staff")}</h1><button class="l" id="lg">${L==="hi"?"EN":"हिंदी"}</button></div><p class="m">${t(reg?"New host account":"Login")}</p>
+  ${reg?`<label>${t("Your name")}</label><input id="nm" autocomplete="name">`:""}
+  <label>${t("Username")}</label><input id="un" autocapitalize="none" autocomplete="username">
+  <label>${t("Password")}</label><input id="pw" type="password" autocomplete="${reg?"new-password":"current-password"}">
+  <button id="go" style="width:100%">${t(reg?"Create host account":"Login")}</button>
+  <div id="err" class="er"></div><button class="l" id="sw">${t(reg?"Have an account? Login":"New host account")}</button></div>`;
+  q("lg").onclick=()=>tg(login);
+  q("sw").onclick=()=>{reg=!reg;draw()};
+  q("go").onclick=async()=>{
+    const un=v("un"),pw=v("pw");
+    if(!un.trim()||!pw)return say({message:"Fill username and password."});
+    try{
+      if(reg){
+        const nm=v("nm").trim();if(!nm)return say({message:"Enter your name."});
+        skip=true;
+        const c=await createUserWithEmailAndPassword(auth,E(un),pw);
+        const ro=E(un)===E("admin")?"admin":"host";
+        await setDoc(doc(db,"users",c.user.uid),{role:ro,name:nm,un:un.trim(),hostId:c.user.uid});
+        await setDoc(doc(db,"creds",c.user.uid),{role:ro,name:nm,un:un.trim(),pw});
+        skip=false;route(c.user);
+      }else await signInWithEmailAndPassword(auth,E(un),pw);
+    }catch(e){skip=false;say(e)}
+  }};
+  draw();
+}
+
+function servant(u){
+  clear();let recs=[];
+  $.innerHTML=`${bar(u)}<div class="card"><div class="hd"><h2>${t("Today")}</h2><span id="b"></span></div>
+  <div class="row" style="margin:12px 0"><div><div class="m">${t("In")}</div><div class="big" id="i">--</div></div><div><div class="m">${t("Out")}</div><div class="big" id="o">--</div></div></div>
+  <div class="row"><button class="g" id="ci">${t("Check in")}</button><button class="r" id="co">${t("Check out")}</button></div><div class="m" style="margin-top:8px">📷 + 📍</div><div id="err" class="er"></div></div>
+  <div class="card"><div class="hd"><h2>${t("This period")}</h2><button class="l" id="x">${t("Excel")}</button></div><div id="g"></div><div id="cl"></div></div>
+  <div class="card"><h2>${t("Advance")}</h2><div id="ad" class="m">--</div></div>
+  <div class="card"><h2>${t("Salary")}</h2><div id="sa" class="m">--</div></div>
+  <div class="card"><h2>${t("Leave")}</h2><label style="margin-top:10px">${t("Date")}</label><input id="ld" type="date" value="${today}"><label>${t("Reason")}</label><input id="lr"><button id="ls" style="width:100%">${t("Send")}</button><div id="le" class="er"></div><div id="lh"></div></div>`;
+  bindOut();
+  unsubs.push(onSnapshot(query(collection(db,"attendance"),where("uid","==",u.id)),sn=>{
+    recs=sn.docs.map(d=>d.data());const s=stats(u,recs),r=s.tr;
+    q("b").innerHTML=badge(r);q("i").textContent=tm(r?.in);q("o").textContent=tm(r?.out);
+    q("ci").disabled=!!r?.in;q("co").disabled=!r?.in||!!r.out;q("g").innerHTML=grid(s);q("cl").innerHTML=cal(u,s);
+  },say));
+  q("ci").onclick=()=>punch(u,"in").catch(say);q("co").onclick=()=>punch(u,"out").catch(say);
+  q("x").onclick=()=>xl([u],recs,u.un).catch(say);
+  let ads=[],ap=null;
+  const agree=id=>setDoc(doc(db,"advances",id),{ok:true,at:Date.now()},{merge:true}).then(()=>dg.close()).catch(say);
+  unsubs.push(onSnapshot(query(collection(db,"advances"),where("uid","==",u.id)),sn=>{
+    ads=sn.docs.map(d=>({id:d.id,...d.data()}));q("ad").innerHTML=ads.length?advL([...ads],1):"--";
+    const p=ads.find(a=>!a.ok);
+    if(p&&ap!==p.id){ap=p.id;show(`<h2>${t("Advance")}: ${rs(p.amt)}</h2><p class="m">${fd(p.t)}</p><button id="ag" class="g" style="width:100%">${t("Agree")}</button>`);q("ag").onclick=()=>agree(p.id)}
+  },say));
+  q("ad").onclick=e=>{const i=e.target.dataset.ag;if(i)agree(i)};
+  const sagree=id=>setDoc(doc(db,"salaries",id),{ok:true,at:Date.now()},{merge:true}).then(()=>dg.close()).catch(say);
+  let sp=null;
+  unsubs.push(onSnapshot(query(collection(db,"salaries"),where("uid","==",u.id)),sn=>{
+    const l=sn.docs.map(d=>({id:d.id,...d.data()}));q("sa").innerHTML=l.length?salL(l,1):"--";
+    const p=l.find(a=>!a.ok);
+    if(p&&sp!==p.id){sp=p.id;show(`<h2>${t("Salary")}: ${rs(p.amt)}</h2><p class="m">${fd(p.t)}</p><button id="sg" class="g" style="width:100%">${t("Received")}</button>`);q("sg").onclick=()=>sagree(p.id)}
+  },say));
+  q("sa").onclick=e=>{const i=e.target.dataset.sg;if(i)sagree(i)};
+  unsubs.push(onSnapshot(query(collection(db,"leaves"),where("uid","==",u.id)),sn=>{
+    q("lh").innerHTML=sn.docs.map(d=>d.data()).sort((a,b)=>b.t-a.t).map(l=>`<div class="rw" style="grid-template-columns:60px 1fr"><b>${l.date.slice(5)}</b><span>${esc(l.reason)}</span></div>`).join("");
+  },say));
+  q("ls").onclick=async()=>{
+    const d=v("ld"),r=v("lr").trim();if(!d||!r)return say({message:"Date + reason"},"le");
+    try{await setDoc(doc(collection(db,"leaves")),{uid:u.id,hostId:u.hostId,name:u.name,date:d,reason:r,t:Date.now()});q("lr").value="";q("le").textContent=""}catch(e){say(e,"le")}
+  };
+  let lt=0;const wid=navigator.geolocation?.watchPosition(p=>{if(Date.now()-lt<3e4)return;lt=Date.now();setDoc(doc(db,"live",u.id),{uid:u.id,hostId:u.hostId,name:u.name,lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5),t:lt}).catch(()=>{})},()=>{},{enableHighAccuracy:true,maximumAge:15e3});
+  unsubs.push(()=>wid!=null&&navigator.geolocation.clearWatch(wid));
+}
+
+function host(u){
+  clear();let staff=[],recs=[],adv=[],sal=[],lvs=[],live={},open=null,tmr;
+  $.innerHTML=`${bar(u)}<div id="list"></div>
+  <div class="card"><details><summary>${t("Add servant")}</summary><div style="margin-top:12px">
+  <label>${t("Name")}</label><input id="sn"><label>${t("Username")}</label><input id="su" autocapitalize="none"><label>${t("Password")} (6+)</label><input id="sp" type="password">
+  <div class="row"><div><label>${t("Monthly salary (₹)")}</label><input id="ss" type="number" inputmode="numeric"></div><div><label>${t("Overtime rate / hour (₹)")}</label><input id="sr" type="number" inputmode="numeric"></div></div>
+  <div class="row"><div><label>${t("Shift hours")}</label><input id="sh" type="number" value="8"></div><div><label>${t("Salary month starts on day")}</label><input id="sd" type="number" min="1" max="28" value="1"></div></div>
+  <label>${t("Weekly off")}</label>${offSel(-1)}
+  <button id="add" style="width:100%">${t("Add")}</button><div id="err" class="er"></div></div></details></div>`;
+  bindOut();
+  const arm=()=>{clearTimeout(tmr);if(open)tmr=setTimeout(()=>{if(dg.open)return arm();open=null;draw()},3e4)};
+  const hset=(s,p)=>setDoc(doc(db,"attendance",`${s.id}_${today}`),{uid:s.id,hostId:u.id,month:mon,date:today,...p},{merge:true}).catch(say);
+  const pt=(r,k)=>r[k]?`${tm(r[k])}<button class="l" data-a="p" data-x="${r.uid}_${r.date}_${k}">📷</button>${r["l"+k]?`<a href="https://maps.google.com/?q=${r["l"+k]}" target="_blank" rel="noopener">📍</a>`:""}`:"--";
+  const draw=()=>{
+    const pn=staff.filter(s=>recs.some(r=>r.uid===s.id&&r.date===today&&(r.mk?r.mk==="p":r.in)));
+    q("list").innerHTML=`<div class="card"><div class="hd"><h2>${t("Present today")}: ${pn.length}/${staff.length}</h2><button class="l" data-a="xa">${t("All Excel")}</button></div><div class="m">${pn.map(s=>esc(s.name)).join(", ")||"--"}</div></div>`+(lvs.length?`<div class="card"><h2>${t("Leave requests")}</h2>${[...lvs].sort((a,b)=>b.t-a.t).slice(0,8).map(l=>`<div class="rw" style="grid-template-columns:60px 1fr auto"><b>${l.date.slice(5)}</b><span><b>${esc(l.name)}</b>: ${esc(l.reason)}</span><button class="l" data-a="rml" data-lv="${l.id}">🗑</button></div>`).join("")}</div>`:"")+
+    (staff.length?staff.map(s=>{const st=stats(s,recs),o=open===s.id,sp=sal.filter(x=>x.uid===s.id),pp=sp.filter(x=>x.per===ds(st.p.a)),pa=pp.filter(x=>x.ok).reduce((z,x)=>z+x.amt,0),sb=pa?` <span class="st p">💰 ${t("Salary paid")} ${rs(pa)}</span>`:pp.length?` <span class="st o">${t("Salary")}: ${t("Waiting")}</span>`:"";
+      return`<div class="card"><div class="hd" data-a="o" data-id="${s.id}" style="cursor:pointer"><div><h2>${esc(s.name)} (${rs(s.sal||0)})${sb}</h2><div class="m">${t("In")} ${tm(st.tr?.in)}, ${t("Out")} ${tm(st.tr?.out)}${live[s.id]?` · <a href="https://maps.google.com/?q=${live[s.id].lat},${live[s.id].lng}" target="_blank" rel="noopener">📍 ${t("Live")} ${ago(live[s.id].t)}</a>`:""}</div></div>${badge(st.tr)}</div>`+
+      (o?`${grid(st)}${cal(s,st,1)}<div class="bt"><button class="g" data-a="ci" data-id="${s.id}">${t("Check in now")}</button><button class="r" data-a="co" data-id="${s.id}">${t("Check out now")}</button><button class="k" data-a="tt" data-id="${s.id}">${t("Time")}</button><button class="k" data-a="e" data-id="${s.id}">${t("Edit")}</button><button class="k" data-a="x" data-id="${s.id}">${t("Excel")}</button><button class="k" data-a="ad" data-id="${s.id}">${t("Advance")}</button><button class="k" data-a="sl" data-id="${s.id}">${t("Salary")}</button><button class="r" data-a="rm" data-id="${s.id}">${t("Remove")}</button></div>${adv.some(a=>a.uid===s.id)?advL(adv.filter(a=>a.uid===s.id)):""}${sp.length?salL(sp):""}
+      <div style="margin-top:10px">${[...st.mine].sort((a,b)=>a.date<b.date?1:-1).map(r=>`<div class="rw"><b>${r.date.slice(5)}</b><span>${pt(r,"in")}</span><span>${pt(r,"out")}</span></div>`).join("")}</div>`:"")+`</div>`}).join(""):`<div class="card m">${t("No servant yet. Add one below.")}</div>`);
+  };
+  q("list").onclick=async e=>{
+    const b=e.target.closest("[data-a]");if(!b)return;
+    const a=b.dataset.a,id=b.dataset.id,s=staff.find(x=>x.id===id);
+    if(a==="o"){open=open===id?null:id;draw()}
+    else if(a==="xa")xl(staff,recs,"all-staff").catch(say);
+    else if(a==="x")xl([s],recs,s.un).catch(say);
+    else if(a==="ci")hset(s,{in:Date.now(),out:null,...(recs.some(r=>r.uid===id&&r.date===today&&r.mk==="h")?{}:{mk:null})});
+    else if(a==="co")hset(s,{out:Date.now()});
+    else if(a==="e")edit(s);else if(a==="tt")timed(s);else if(a==="ad")advd(s);else if(a==="sl")sald(s);else if(a==="dy")dayd(s,b.dataset.d);else if(a==="rm")remove(s);
+    else if(a==="rma")deleteDoc(doc(db,"advances",b.dataset.adv)).catch(say);
+    else if(a==="rml")deleteDoc(doc(db,"leaves",b.dataset.lv)).catch(say);
+    else if(a==="p"){const d=await getDoc(doc(db,"photos",b.dataset.x)).catch(say);show(d?.exists()?`<img src="${d.data().d}" alt="" style="width:100%;border-radius:8px">`:`<p class="m">${t("No photo")}</p>`)}
+    arm();
+  };
+  const edit=s=>{
+    show(`<h2>${t("Edit")}: ${esc(s.name)}</h2><label>${t("Name")}</label><input id="en" value="${esc(s.name)}">
+    <div class="row"><div><label>${t("Monthly salary (₹)")}</label><input id="ss2" type="number" value="${s.sal||0}"></div><div><label>${t("Overtime rate / hour (₹)")}</label><input id="sr2" type="number" value="${s.rate||0}"></div></div>
+    <div class="row"><div><label>${t("Shift hours")}</label><input id="sh2" type="number" value="${s.shift||8}"></div><div><label>${t("Salary month starts on day")}</label><input id="sd2" type="number" min="1" max="28" value="${s.ms||1}"></div></div>
+    <label>${t("Weekly off")}</label>${offSel(s.off)}
+    <label>${t("New username")}</label><input id="nun" autocapitalize="none" placeholder="${esc(s.un)}"><label>${t("New password")}</label><input id="npw" type="password"><label>${t("Current password")}</label><input id="opw" type="password">
+    <button id="sv" style="width:100%">${t("Save")}</button><div id="de" class="er"></div>`);
+    q("sv").onclick=async()=>{
+      try{
+        const nun=v("nun").trim(),npw=v("npw");
+        if(nun||npw){const c=await signInWithEmailAndPassword(auth2,E(s.un),v("opw"));if(npw)await updatePassword(c.user,npw);if(nun)await updateEmail(c.user,E(nun));await setDoc(doc(db,"creds",s.id),{...(npw&&{pw:npw}),...(nun&&{un:nun})},{merge:true});await signOut(auth2)}
+        await setDoc(doc(db,"users",s.id),{name:v("en").trim()||s.name,un:nun||s.un,sal:+v("ss2")||0,rate:+v("sr2")||0,shift:+v("sh2")||8,off:+v("so"),ms:+v("sd2")||1},{merge:true});
+        dg.close();
+      }catch(e){say(e,"de")}
+    };
+  };
+  const remove=s=>{
+    show(`<h2>${t("Remove servant?")}</h2><p class="m">${esc(s.name)} (${esc(s.un)}) — ${t("This will remove them permanently. This cannot be undone.")}</p><button id="sv" class="r" style="width:100%">${t("Yes, remove")}</button><div id="de" class="er"></div>`);
+    q("sv").onclick=async()=>{
+      try{
+        await deleteDoc(doc(db,"users",s.id));
+        await deleteDoc(doc(db,"creds",s.id)).catch(()=>{});
+        if(open===s.id)open=null;
+        dg.close();
+      }catch(e){say(e,"de")}
+    };
+  };
+  const sald=s=>{
+    const st=stats(s,recs),f=x=>x.toLocaleDateString([],{day:"2-digit",month:"short"});
+    show(`<h2>${t("Salary")}: ${esc(s.name)}</h2><p class="m">${t("Period")}: ${f(st.p.a)} – ${f(st.p.b)}</p><label>${t("Amount (₹)")}</label><input id="aa" type="number" inputmode="numeric" value="${Math.max(0,Math.round(st.full))}"><button id="sv" style="width:100%">${t("Send")}</button><div id="de" class="er"></div>`);
+    q("sv").onclick=async()=>{
+      const n=+v("aa");if(!(n>0))return say({message:"Amount?"},"de");
+      q("sv").disabled=true;
+      try{await setDoc(doc(collection(db,"salaries")),{uid:s.id,hostId:u.id,amt:n,t:Date.now(),ok:false,per:ds(st.p.a)});dg.close()}catch(e){q("sv").disabled=false;say(e,"de")}
+    };
+  };
+  const dayd=(s,k)=>{
+    show(`<h2>${esc(s.name)}</h2><p class="m">${k}</p><div class="bt"><button class="g" data-m="p">${t("Present")}</button><button class="r" data-m="a">${t("Absent")}</button><button data-m="h" style="background:#2563eb;color:#fff">${t("Holiday")}</button><button class="k" data-m="">${t("Clear mark")}</button></div><div id="de" class="er"></div>`);
+    dg.querySelectorAll("[data-m]").forEach(b=>b.onclick=async()=>{
+      try{await setDoc(doc(db,"attendance",`${s.id}_${k}`),{uid:s.id,hostId:u.id,month:k.slice(0,7),date:k,mk:b.dataset.m||null},{merge:true});dg.close()}catch(e){say(e,"de")}
+    });
+  };
+  const advd=s=>{
+    show(`<h2>${t("Advance")}: ${esc(s.name)}</h2><label>${t("Amount (₹)")}</label><input id="aa" type="number" inputmode="numeric"><button id="sv" style="width:100%">${t("Save")}</button><div id="de" class="er"></div>`);
+    q("sv").onclick=async()=>{const n=+v("aa");if(!(n>0))return say({message:"Amount?"},"de");try{await setDoc(doc(collection(db,"advances")),{uid:s.id,hostId:u.id,amt:n,t:Date.now(),ok:false});dg.close()}catch(e){say(e,"de")}};
+  };
+  const timed=s=>{
+    show(`<h2>${t("Time")}: ${esc(s.name)}</h2><label>${t("Date")}</label><input id="td" type="date" value="${today}">
+    <div class="row"><div><label>${t("In")}</label><input id="ti" type="time"></div><div><label>${t("Out")}</label><input id="to" type="time"></div></div>
+    <button id="sv" style="width:100%">${t("Save")}</button><div id="de" class="er"></div>`);
+    q("sv").onclick=async()=>{
+      const d=v("td"),f=x=>v(x)?new Date(`${d}T${v(x)}`).getTime():undefined,p={uid:s.id,hostId:u.id,month:d.slice(0,7),date:d};
+      if(f("ti"))p.in=f("ti");if(f("to"))p.out=f("to");
+      try{await setDoc(doc(db,"attendance",`${s.id}_${d}`),p,{merge:true});dg.close()}catch(e){say(e,"de")}
+    };
+  };
+  unsubs.push(onSnapshot(query(collection(db,"users"),where("hostId","==",u.id)),sn=>{staff=sn.docs.filter(d=>d.data().role==="servant").map(d=>({id:d.id,...d.data()}));draw()},say));
+  unsubs.push(onSnapshot(query(collection(db,"attendance"),where("hostId","==",u.id)),sn=>{recs=sn.docs.map(d=>d.data());draw()},say));
+  unsubs.push(onSnapshot(query(collection(db,"advances"),where("hostId","==",u.id)),sn=>{adv=sn.docs.map(d=>({id:d.id,...d.data()}));draw()},say));
+  unsubs.push(onSnapshot(query(collection(db,"salaries"),where("hostId","==",u.id)),sn=>{sal=sn.docs.map(d=>({id:d.id,...d.data()}));draw()},say));
+  unsubs.push(onSnapshot(query(collection(db,"leaves"),where("hostId","==",u.id)),sn=>{lvs=sn.docs.map(d=>({id:d.id,...d.data()}));draw()},say));
+  unsubs.push(onSnapshot(query(collection(db,"live"),where("hostId","==",u.id)),sn=>{live={};sn.docs.forEach(d=>live[d.id]=d.data());draw()},say));
+  q("add").onclick=async()=>{
+    if(!v("sn").trim()||!v("su").trim()||v("sp").length<6)return say({message:"Fill name, username and a 6+ character password."});
+    try{
+      const c=await createUserWithEmailAndPassword(auth2,E(v("su")),v("sp"));
+      await setDoc(doc(db,"users",c.user.uid),{role:"servant",name:v("sn").trim(),un:v("su").trim(),hostId:u.id,sal:+v("ss")||0,rate:+v("sr")||0,shift:+v("sh")||8,off:+v("so"),ms:+v("sd")||1});
+      await signOut(auth2);
+      await setDoc(doc(db,"creds",c.user.uid),{role:"servant",name:v("sn").trim(),un:v("su").trim(),pw:v("sp"),hostId:u.id});
+      ["sn","su","sp","ss","sr"].forEach(i=>q(i).value="");
+      say({message:"Servant added."});
+    }catch(e){say(e)}
+  };
+}
+
+function admin(u){
+  clear();let us=[],cr={};
+  $.innerHTML=`${bar(u)}<div id="err" class="er"></div><div id="al"></div>`;bindOut();
+  const draw=()=>{q("al").innerHTML=us.filter(x=>x.role!=="admin").sort((a,b)=>a.role<b.role?-1:1).map(x=>`<div class="card"><div class="hd"><h2>${esc(x.name)}</h2><span class="m">${t(x.role==="host"?"Host":"Servant")}</span></div><div class="m" style="margin-top:6px">${t("Username")}: <b style="color:var(--t)">${esc(x.un)}</b><br>${t("Password")}: <b style="color:var(--t)">${esc(cr[x.id]?.pw||"--")}</b></div></div>`).join("")||`<div class="card m">--</div>`};
+  unsubs.push(onSnapshot(collection(db,"users"),sn=>{us=sn.docs.map(d=>({id:d.id,...d.data()}));draw()},say));
+  unsubs.push(onSnapshot(collection(db,"creds"),sn=>{cr={};sn.docs.forEach(d=>cr[d.id]=d.data());draw()},say));
+}
+
+async function route(user){
+  try{
+    const s=await getDoc(doc(db,"users",user.uid));
+    if(!s.exists()){await signOut(auth);return login()}
+    const u={id:user.uid,...s.data()};
+    u.role==="admin"?admin(u):u.role==="host"?host(u):servant(u);
+  }catch(e){login();say(e)}
+}
+onAuthStateChanged(auth,user=>{if(skip)return;user?route(user):login()});
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>
